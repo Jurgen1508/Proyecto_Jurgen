@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body style="background-color: #f2f2f2; font-family: Arial, sans-serif;">
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <h1 style="color: #003366;">Bienvenidos a TecShop</h1>
+
+        <h2>Tu tienda de tecnología</h2>
+
+        <p>
+            En TecShop ofrecemos productos tecnológicos para
+            facilitar tus actividades diarias.
+        </p>
+
+        <h3>Nuestros productos</h3>
+
+        <p>
+            Contamos con computadoras, accesorios,
+            dispositivos electrónicos y mucho más.
+        </p>
+
+        <h3>¿Por qué elegir TecShop?</h3>
+
+        <p>
+            Nos enfocamos en ofrecer productos de calidad
+            y una excelente atención a nuestros clientes.
+        </p>
+
+        <img src="/img/laptop.jpg"
+             alt="Computadora portátil disponible en TecShop"
+             width="350"
+             style="border-radius: 10px;">
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
