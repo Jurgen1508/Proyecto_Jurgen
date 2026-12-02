@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <section th:fragment="tabs" class="container pt-4">
+            <ul class="nav nav-tabs">
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${idCategoriaActual == null} ? 'active' : ''"
+                       th:href="@{/}">Todos</a>
+                </li>
+                <li class="nav-item" th:each="c : ${categorias}">
+                    <a class="nav-link"
+                       th:classappend="${idCategoriaActual == c.idCategoria} ? 'active' : ''"
+                       th:href="@{/consultas/{id}(id=${c.idCategoria})}"
+                       th:text="${c.descripcion}"></a>
+                </li>
+            </ul>
+        </section>
+
+        <section th:fragment="tarjetas" class="container py-4">
+            <div class="row row-cols-1 row-cols-md-3 g-3">
+                <div class="col" th:each="p : ${productos}">
+                    <div class="card h-100">
+                        <img class="card-img-top"
+                             th:if="${p.rutaImagen != null and !p.rutaImagen.empty}"
+                             th:src="@{${p.rutaImagen}}" th:alt="${p.descripcion}">
+                        <div class="card-body">
+                            <h2 class="card-title h5" th:text="${p.descripcion}"></h2>
+                            <p class="card-text" th:text="${p.detalle}"></p>
+                            <p class="card-text fw-bold">₡[[${p.precio}]]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p th:if="${productos == null or productos.empty}">
+                [[#{lista.vacia}]]
+            </p>
+        </section>
+    </body>
+</html>

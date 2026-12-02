@@ -38,13 +38,14 @@
 
         <div th:fragment="campos">
             <div class="mb-3">
-                <label for="idCategoria" class="form-label">Categoría</label>
-                <select class="form-select" th:field="*{idCategoria}" required>
-                    <option value="">Seleccioná una categoría</option>
-                    <option th:each="c : ${categorias}" th:value="${c.idCategoria}"
-                            th:text="${c.descripcion}"></option>
-                </select>
-            </div>
+    <label for="idCategoria" class="form-label">Categoría</label>
+    <select id="idCategoria" class="form-select"
+            th:field="*{categoria.idCategoria}" required>
+        <option value="">Seleccioná una categoría</option>
+        <option th:each="c : ${categorias}" th:value="${c.idCategoria}"
+                th:text="${c.descripcion}"></option>
+    </select>
+</div>
             <div class="mb-3">
                 <label for="descripcion" class="form-label">Descripción</label>
                 <input type="text" class="form-control" th:field="*{descripcion}"
@@ -99,7 +100,7 @@
                                             <span th:if="${c.idCategoria == p.idCategoria}"
                                                   th:text="${c.descripcion}"></span>
                                         </th:block>
-                                    </td>
+                                  <td th:text="${p.categoria.descripcion}"></td>
                                     <td th:text="${p.precio}"></td>
                                     <td th:text="${p.existencias}"></td>
                                     <td th:text="${p.activo} ? 'Activo' : 'Inactivo'"></td>

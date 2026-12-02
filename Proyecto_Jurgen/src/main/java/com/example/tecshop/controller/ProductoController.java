@@ -41,7 +41,9 @@ public class ProductoController {
     @PostMapping("/guardar")
     public String guardar(@Valid Producto producto, BindingResult resultado,
             RedirectAttributes redirectAttributes) {
-        if (resultado.hasErrors() || producto.getIdCategoria() == null) {
+       if (resultado.hasErrors()
+        || producto.getCategoria() == null
+        || producto.getCategoria().getIdCategoria() == null) {
             redirectAttributes.addFlashAttribute("error",
                     "Revisá la descripción, el precio, las existencias y la categoría.");
             return "redirect:/producto/listado";
