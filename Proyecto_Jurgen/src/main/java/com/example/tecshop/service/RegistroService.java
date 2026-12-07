@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.util.HtmlUtils;
 import org.springframework.web.util.UriComponentsBuilder;
-
+import java.util.concurrent.ConcurrentHashMap;
 @Service
 public class RegistroService {
 
@@ -21,6 +21,11 @@ public class RegistroService {
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
     private final String servidor;
+    private final ConcurrentHashMap<String, Recuperacion> recuperaciones =
+        new ConcurrentHashMap<>();
+
+private record Recuperacion(String claveCodificada, String passwordAnterior) {
+}
 
     public RegistroService(CorreoService correoService,
             UsuarioService usuarioService,
@@ -112,4 +117,68 @@ public class RegistroService {
             return false;
         }
     }
+    @Transactional(readOnly = true)
+public void solicitarRecuperacion(String username, String correo)
+        throws MessagingException {
+    var cuenta = usuarioRepository.findByUsernameAndActivoTrue(username);
+
+    if (cuenta.isEmpty() || cuenta.get().getCorreo() == null
+            || !cuenta.get().getCorreo().equalsIgnoreCase(correo)) {
+        return;
+    }
+
+    Usuario usuario = cuenta.get();
+    long vencimiento = Instant.now().plusSeconds(3600).getEpochSecond();
+    String claveTemporal = vencimiento + "-" + UUID.randomUUID();
+
+    var recuperacion = new Recuperacion(
+            passwordEncoder.encode(claveTemporal), usuario.getPassword());
+
+    String enlace = UriComponentsBuilder.fromUriString(servidor)
+            .pathSegment("registro", "restablecer", "{usuario}", "{clave}")
+            .encode()
+            .buildAndExpand(usuario.getUsername(), claveTemporal)
+            .toUriString();
+
+    String contenido = "<p>Para cambiar tu contraseña de TecShop, abrí este enlace:</p>"
+            + "<p><a href=\"" + HtmlUtils.htmlEscape(enlace)
+            + "\">Cambiar contraseña</a></p>"
+            + "<p>El enlace vence en una hora.</p>";
+
+    recuperaciones.put(usuario.getUsername(), recuperacion);
+
+    try {
+        correoService.enviarCorreoHtml(
+                usuario.getCorreo(), "Cambiar contraseña de TecShop", contenido);
+    } catch (MessagingException | org.springframework.mail.MailException e) {
+        recuperaciones.remove(usuario.getUsername(), recuperacion);
+        throw e;
+    }
+}
+
+@Transactional
+public void restablecerPassword(String username, String claveTemporal, String nuevaClave) {
+    if (nuevaClave == null || nuevaClave.isBlank()) {
+        throw new IllegalArgumentException("Ingresá una contraseña.");
+    }
+
+    if (nuevaClave.getBytes(StandardCharsets.UTF_8).length > 72) {
+        throw new IllegalArgumentException("La contraseña supera el máximo de 72 bytes.");
+    }
+
+    var usuario = usuarioRepository.findLockedByUsernameAndActivoTrue(username)
+            .orElseThrow(() -> new IllegalArgumentException(
+                    "El enlace de recuperación es inválido o venció."));
+
+    var recuperacion = recuperaciones.get(usuario.getUsername());
+
+    if (!claveVigente(claveTemporal) || recuperacion == null
+            || !recuperacion.passwordAnterior().equals(usuario.getPassword())
+            || !passwordEncoder.matches(claveTemporal, recuperacion.claveCodificada())) {
+        throw new IllegalArgumentException("El enlace de recuperación es inválido o venció.");
+    }
+
+    usuario.setPassword(passwordEncoder.encode(nuevaClave));
+    usuarioRepository.save(usuario);
+}
 }

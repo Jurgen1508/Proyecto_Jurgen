@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+            <h1>Factura #<span th:text="${factura.idFactura}"></span></h1>
+
+            <p class="mb-1">
+                Cliente: <span th:text="${factura.usuario.nombre + ' ' + factura.usuario.apellidos}"></span>
+            </p>
+            <p class="mb-1">
+                Fecha: <span th:text="${#temporals.format(factura.fecha, 'dd/MM/yyyy HH:mm')}"></span>
+            </p>
+            <p>Estado: <span th:text="${factura.estado.valorBD}"></span></p>
+
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">Producto</th>
+                            <th scope="col">Cantidad</th>
+                            <th scope="col">Precio unitario</th>
+                            <th scope="col">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="venta : ${factura.ventas}">
+                            <td th:text="${venta.producto.descripcion}"></td>
+                            <td th:text="${venta.cantidad}"></td>
+                            <td>₡[[${venta.precioHistorico}]]</td>
+                            <td>₡[[${venta.precioHistorico * venta.cantidad}]]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="fw-bold">Total: ₡[[${factura.total}]]</p>
+
+            <a class="btn btn-primary" th:href="@{/}">Volver al catálogo</a>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

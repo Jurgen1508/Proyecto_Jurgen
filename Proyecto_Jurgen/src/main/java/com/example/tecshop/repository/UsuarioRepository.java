@@ -25,4 +25,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<Usuario> findByUsernameAndActivoFalse(String username);
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+Optional<Usuario> findLockedByUsernameAndActivoTrue(String username);
 }

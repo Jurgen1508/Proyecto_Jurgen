@@ -1,15 +1,33 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
     <body>
-        <div>TODO write content</div>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+            <h1 class="h4">Recuperar contraseña</h1>
+            <p>Ingresá tu nombre de usuario y el correo asociado a tu cuenta.</p>
+
+            <div th:if="${error}" class="alert alert-danger" role="alert"
+                 th:text="${error}"></div>
+
+            <form method="post" th:action="@{/registro/recordarUsuario}">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Usuario</label>
+                    <input type="text" class="form-control" id="username"
+                           name="username" autocomplete="username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="correo" class="form-label">Correo</label>
+                    <input type="email" class="form-control" id="correo"
+                           name="correo" autocomplete="email" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Enviar enlace</button>
+                <a class="btn btn-secondary" th:href="@{/login}">Volver al ingreso</a>
+            </form>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
     </body>
 </html>

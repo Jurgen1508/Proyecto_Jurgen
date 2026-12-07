@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+            <h1>Carrito de compras</h1>
+            <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+
+            <p th:if="${items.empty}">Tu carrito está vacío.</p>
+
+            <div th:unless="${items.empty}">
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th scope="col">Producto</th>
+                                <th scope="col">Precio</th>
+                                <th scope="col">Cantidad</th>
+                                <th scope="col">Subtotal</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item : ${items}">
+                                <td th:text="${item.producto.descripcion}"></td>
+                                <td>₡[[${item.producto.precio}]]</td>
+                                <td>
+                                    <form method="post" th:action="@{/carrito/actualizar}"
+                                          class="d-flex align-items-center gap-2">
+                                        <input type="hidden" name="idProducto"
+                                               th:value="${item.producto.idProducto}">
+                                        <input type="number" name="cantidad" min="1"
+                                               class="form-control w-auto" aria-label="Cantidad"
+                                               th:max="${item.producto.existencias}"
+                                               th:value="${item.cantidad}" required>
+                                        <button type="submit" class="btn btn-outline-primary">
+                                            Actualizar
+                                        </button>
+                                    </form>
+                                </td>
+                                <td>₡[[${item.subTotal}]]</td>
+                                <td>
+                                    <form method="post" th:action="@{/carrito/eliminar}">
+                                        <input type="hidden" name="idProducto"
+                                               th:value="${item.producto.idProducto}">
+                                        <button type="submit" class="btn btn-outline-danger">
+                                            Quitar
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="fw-bold">Total: ₡[[${total}]]</p>
+
+                <form method="post" th:action="@{/facturar/carrito}"
+                      sec:authorize="hasRole('USER')" class="mb-3">
+                    <button type="submit" class="btn btn-success">Confirmar compra</button>
+                </form>
+
+                <p sec:authorize="isAnonymous()">
+                    <a th:href="@{/login}">Iniciá sesión para confirmar la compra</a>.
+                </p>
+                <p sec:authorize="isAuthenticated() and !hasRole('USER')">
+                    Tu cuenta necesita el rol de cliente para confirmar la compra.
+                </p>
+            </div>
+
+            <a class="btn btn-secondary" th:href="@{/}">Volver al catálogo</a>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
