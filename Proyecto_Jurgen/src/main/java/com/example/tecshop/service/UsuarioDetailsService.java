@@ -1,5 +1,6 @@
-package com.example.tecshop.service;
+package com.example.tecshop.repository;
 
+import com.example.tecshop.repository.UsuarioRepository;
 import com.example.tecshop.repository.UsuarioRepository;
 import jakarta.servlet.http.HttpSession;
 import java.util.stream.Collectors;

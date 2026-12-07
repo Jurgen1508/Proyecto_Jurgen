@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main>
+            <section th:replace="~{usuario/fragmentos :: agregar}"></section>
+            <section th:replace="~{usuario/fragmentos :: listado}"></section>
+            <section th:replace="~{usuario/fragmentos :: confirmarEliminar}"></section>
+            <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

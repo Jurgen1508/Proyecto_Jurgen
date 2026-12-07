@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+            <h1 class="h4" th:text="${titulo}"></h1>
+            <p th:text="${mensaje}"></p>
+            <a class="btn btn-primary" th:href="@{/login}">Ir a iniciar sesión</a>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

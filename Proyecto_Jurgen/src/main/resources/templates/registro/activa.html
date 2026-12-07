@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+            <h1 class="h4">Activar cuenta</h1>
+
+            <div th:if="${error}" class="alert alert-danger" role="alert"
+                 th:text="${error}"></div>
+
+            <p>Elegí una contraseña para <strong th:text="${username}"></strong>.</p>
+
+            <form method="post" th:action="@{/registro/activar}">
+                <input type="hidden" name="username" th:value="${username}">
+                <input type="hidden" name="claveTemporal" th:value="${claveTemporal}">
+
+                <div class="mb-3">
+                    <label for="nuevaClave" class="form-label">Nueva contraseña</label>
+                    <input type="password" class="form-control" id="nuevaClave"
+                           name="nuevaClave" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Activar cuenta</button>
+            </form>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

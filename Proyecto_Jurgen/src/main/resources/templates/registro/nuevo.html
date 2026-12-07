@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-4">
+            <h1 class="h4">Crear cuenta</h1>
+
+            <div th:if="${error}" class="alert alert-danger" role="alert"
+                 th:text="${error}"></div>
+
+            <form method="post" th:action="@{/registro/crearUsuario}"
+                  th:object="${usuario}">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Usuario</label>
+                    <input type="text" class="form-control" th:field="*{username}"
+                           maxlength="30" autocomplete="username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" th:field="*{nombre}"
+                           maxlength="20" autocomplete="given-name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="apellidos" class="form-label">Apellidos</label>
+                    <input type="text" class="form-control" th:field="*{apellidos}"
+                           maxlength="30" autocomplete="family-name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="correo" class="form-label">Correo</label>
+                    <input type="email" class="form-control" th:field="*{correo}"
+                           maxlength="75" autocomplete="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="telefono" class="form-label">Teléfono</label>
+                    <input type="tel" class="form-control" th:field="*{telefono}"
+                           maxlength="25" autocomplete="tel">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Registrarme</button>
+                <a class="btn btn-secondary" th:href="@{/login}">Volver al ingreso</a>
+            </form>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
