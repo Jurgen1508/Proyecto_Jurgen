@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <head th:replace="~{general/fragmentos :: head}"></head>
     <body>
-        <section th:fragment="agregar">
+        <section th:fragment="agregar" sec:authorize="hasRole('ADMIN')">
             <div class="row py-4 mb-2 bg-light">
                 <div class="col-md-1"></div>
                 <div class="col-md-3">
@@ -69,7 +70,7 @@
                                             <th>[[#{categoria.descripcion}]]</th>
                                             <th>[[#{categoria.imagen}]]</th>
                                             <th>[[#{categoria.activo}]]</th>
-                                            <th></th>
+                                            <th sec:authorize="hasRole('ADMIN')"></th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -82,12 +83,11 @@
                                                      th:alt="${c.descripcion}" height="75">
                                             </td>
                                             <td th:text="${c.activo} ? 'Activa' : 'Inactiva'"></td>
-                                            <td>
+                                            <td sec:authorize="hasRole('ADMIN')">
                                                 <button type="button" class="btn btn-danger"
                                                         data-bs-toggle="modal"
                                                         data-bs-target="#confirmModal"
-                                                        th:data-bs-id="${c.idCategoria}"
-                                                        th:data-bs-descripcion="${c.descripcion}">
+                                                        th:attr="data-bs-id=${c.idCategoria},data-bs-descripcion=${c.descripcion}">
                                                     [[#{accion.eliminar}]]
                                                 </button>
                                                 <a class="btn btn-warning"
@@ -155,7 +155,7 @@
                                 <div class="mb-3">
                                     <input type="checkbox" class="form-check-input"
                                            th:field="*{activo}">
-                                    <label for="activo">[[#{categoria.activo}]]</label>
+                                    <label for="activo1">[[#{categoria.activo}]]</label>
                                 </div>
                             </div>
                         </div>
@@ -164,7 +164,7 @@
             </div>
         </section>
 
-        <section th:fragment="confirmarEliminar">
+        <section th:fragment="confirmarEliminar" sec:authorize="hasRole('ADMIN')">
             <div class="modal fade" id="confirmModal" tabindex="-1"
                  aria-labelledby="modalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
