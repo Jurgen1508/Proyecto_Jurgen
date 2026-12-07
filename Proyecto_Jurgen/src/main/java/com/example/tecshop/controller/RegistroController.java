@@ -83,4 +83,55 @@ public class RegistroController {
             return "registro/activa";
         }
     }
+    @GetMapping("/recordar")
+public String recordar() {
+    return "registro/recordar";
+}
+
+@PostMapping("/recordarUsuario")
+public String recordarUsuario(
+        @RequestParam("username") String username,
+        @RequestParam("correo") String correo,
+        Model model) {
+    try {
+        registroService.solicitarRecuperacion(username, correo);
+    } catch (MessagingException | MailException e) {
+        model.addAttribute("error", "No se pudo enviar el correo. Intentá de nuevo.");
+        return "registro/recordar";
+    }
+
+    model.addAttribute("titulo", "Recuperar contraseña");
+    model.addAttribute("mensaje",
+            "Si los datos coinciden con una cuenta activa, recibirás un enlace por correo.");
+    return "registro/salida";
+}
+
+@GetMapping("/restablecer/{username}/{clave}")
+public String mostrarRestablecimiento(
+        @PathVariable("username") String username,
+        @PathVariable("clave") String clave,
+        Model model) {
+    model.addAttribute("username", username);
+    model.addAttribute("claveTemporal", clave);
+    return "registro/restablecer";
+}
+
+@PostMapping("/restablecer")
+public String restablecer(
+        @RequestParam("username") String username,
+        @RequestParam("claveTemporal") String claveTemporal,
+        @RequestParam("nuevaClave") String nuevaClave,
+        Model model) {
+    try {
+        registroService.restablecerPassword(username, claveTemporal, nuevaClave);
+        model.addAttribute("titulo", "Contraseña actualizada");
+        model.addAttribute("mensaje", "Ya podés iniciar sesión con tu nueva contraseña.");
+        return "registro/salida";
+    } catch (IllegalArgumentException e) {
+        model.addAttribute("username", username);
+        model.addAttribute("claveTemporal", claveTemporal);
+        model.addAttribute("error", e.getMessage());
+        return "registro/restablecer";
+    }
+}
 }
