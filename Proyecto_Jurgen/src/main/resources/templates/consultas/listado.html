@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main>
+            <section class="container pt-4">
+                <h1>Consultar productos por precio</h1>
+
+                <form method="post" th:action="@{/consultas/consultaDerivada}"
+                      class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="precioInf" class="form-label">Precio mínimo (₡)</label>
+                        <input type="number" id="precioInf" name="precioInf"
+                               class="form-control" min="0" step="0.01"
+                               th:value="${precioInf}" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="precioSup" class="form-label">Precio máximo (₡)</label>
+                        <input type="number" id="precioSup" name="precioSup"
+                               class="form-control" min="0" step="0.01"
+                               th:value="${precioSup}" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-primary">
+                            [[#{accion.buscar}]]
+                        </button>
+                        <a class="btn btn-secondary" th:href="@{/consultas/listado}">
+                            Ver todos
+                        </a>
+                    </div>
+                </form>
+            </section>
+
+            <section th:replace="~{consultas/fragmentos :: tarjetas}"></section>
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

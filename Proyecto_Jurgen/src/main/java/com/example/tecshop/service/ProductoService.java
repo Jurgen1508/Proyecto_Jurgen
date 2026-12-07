@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.math.BigDecimal;
 @Service
 public class ProductoService {
 
@@ -43,4 +43,8 @@ public class ProductoService {
 
         productoRepository.deleteById(idProducto);
     }
+    @Transactional(readOnly = true)
+public List<Producto> consultaDerivada(BigDecimal precioInf, BigDecimal precioSup) {
+    return productoRepository.findByPrecioBetweenOrderByPrecioAsc(precioInf, precioSup);
+}
 }
