@@ -11,27 +11,35 @@
     <script th:src="@{/js/rutinas.js}"></script>
 </head>
 
-<header th:fragment="header" class="header">
+<header th:fragment="header" class="header"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <nav class="navbar navbar-expand-sm p-0">
         <div class="container">
             <a th:href="@{/}" class="navbar-brand">[[#{aplicacion.titulo}]]</a>
 
-            <button class="navbar-toggler" data-bs-toggle="collapse"
-                    data-bs-target="#navbarCollapse">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse" aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
                 <ul class="navbar-nav">
                     <li class="nav-item px-2">
-                        <a class="nav-link" th:href="@{/categoria/listado}">[[#{plantilla.categorias}]]</a>
+                        <a class="nav-link" th:href="@{/categoria/listado}">
+                            [[#{plantilla.categorias}]]
+                        </a>
                     </li>
                     <li class="nav-item px-2">
-                        <a class="nav-link" th:href="@{/producto/listado}">[[#{plantilla.productos}]]</a>
+                        <a class="nav-link" th:href="@{/producto/listado}">
+                            [[#{plantilla.productos}]]
+                        </a>
                     </li>
                     <li class="nav-item px-2">
-                        <a class="nav-link" th:href="@{/consultas/listado}">[[#{plantilla.consultas}]]</a>
+                        <a class="nav-link" th:href="@{/consultas/listado}">
+                            [[#{plantilla.consultas}]]
+                        </a>
                     </li>
+
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown"
                            href="#" role="button" aria-expanded="false">
@@ -39,7 +47,9 @@
                         </a>
                         <ul class="dropdown-menu">
                             <li>
-                                <a class="dropdown-item" th:href="@{/usuario/listado}">[[#{plantilla.usuarios}]]</a>
+                                <a class="dropdown-item" th:href="@{/usuario/listado}">
+                                    [[#{plantilla.usuarios}]]
+                                </a>
                             </li>
                             <li class="submenu submenu-md dropend">
                                 <a class="dropdown-item dropdown-toggle" role="button"
@@ -49,24 +59,43 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li>
-                                        <a class="dropdown-item" th:href="@{/role/listado}">[[#{plantilla.troles}]]</a>
+                                        <a class="dropdown-item" th:href="@{/role/listado}">
+                                            [[#{plantilla.troles}]]
+                                        </a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" th:href="@{/usuario_rol/mantenimiento}">[[#{plantilla.permisos}]]</a>
+                                        <a class="dropdown-item" th:href="@{/usuario_rol/mantenimiento}">
+                                            [[#{plantilla.permisos}]]
+                                        </a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" th:href="@{/ruta/listado}">[[#{plantilla.rutas}]]</a>
+                                        <a class="dropdown-item" th:href="@{/ruta/listado}">
+                                            [[#{plantilla.rutas}]]
+                                        </a>
                                     </li>
                                 </ul>
                             </li>
                             <li>
-                                <a class="dropdown-item" th:href="@{/constante/listado}">[[#{plantilla.constantes}]]</a>
+                                <a class="dropdown-item" th:href="@{/constante/listado}">
+                                    [[#{plantilla.constantes}]]
+                                </a>
                             </li>
                         </ul>
                     </li>
                 </ul>
 
                 <ul class="navbar-nav">
+                    <li class="nav-item" sec:authorize="isAnonymous()">
+                        <a class="nav-link" th:href="@{/login}">Iniciar sesión</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="isAuthenticated()">
+                        <form method="post" th:action="@{/logout}">
+                            <button type="submit" class="btn btn-link nav-link">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    </li>
+
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown"
                            href="#" role="button" aria-expanded="false">
